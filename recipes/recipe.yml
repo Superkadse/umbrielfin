@@ -17,17 +17,96 @@ modules:
       - source: system
         destination: / # copies files/system/* (* means everything inside it) into your image's root folder /
 
+  - type: kargs
+    arch: x86_64
+    kargs:
+      - preempt=full
+
   - type: dnf
     repos:
       copr:
         - atim/starship
+      files:
+        - https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
+        - https://github.com/terrapkg/subatomic-repos/raw/main/terra.repo
+      keys:
+        - https://brave-browser-rpm-release.s3.brave.com/brave-core.asc
+        - https://repos.fyralabs.com/terra45/key.asc
     install:
       packages:
+        # noctalia.dev
+        # Umbriel (Window Manager), Noctalia (Shell), and greeter
+        - luciole-nightly
+        - luciole-nightly-fish-completion
+        - noctalia
+        - noctalia-greeter
+        - umbriel-nightly
+        - xdg-desktop-portal-umbriel-nightly
+
+        # Secrets management
+        - git-credential-oo7
+        - oo7-daemon
+        - oo7-portal
+        - oo7-cli
+        - pam_oo7
+
+        # Containers
+        - podman-compose
+        - podman-machine
+        - podman-tui
+
+        # Utilities
+        - gcc-c++
         - micro
+        - powertop
+        - rclone
+        - restic
         - starship
-    remove:
-      packages:
-        # example: removing firefox (in favor of the flatpak)
-        # "firefox" is the main package, "firefox-langpacks" is a dependency
+        - tailscale
+        - vulkan-tools
+        - uupd
+        - ydotool
+
+        # Terminal
+        - fastfetch
+        - ghostty
+        - ghostty-fish-completion
+        - ghostty-nautilus
+        - ghostty-shell-integration
+        - ghostty-terminfo
+
+        # Desktop essentials
+        - adw-gtk3-theme
+        - adwaita-fonts-all
+        - bibata-cursor-theme
+        - google-noto-mono-fonts
+        - google-noto-sans-fonts
+        - nautilus
+
+        # Desktop
+        - repo: brave-browser
+          packages:
+            - brave-origin # the only browser
+
+  - type: brew
+    nofile-limits: true
+
+  - type: systemd
+    system:
+      enabled:
+        - greetd.service
+        - noctalia-greeter-setup.service
+        - podman.socket
+        - uupd.service
+      # uupd updates the system, flatpaks and brew in one go,
+      # so the separate timers shipped by ublue-os base-main are redundant
+      disabled:
+        - rpm-ostreed-automatic.timer
+        - flatpak-system-update.timer
+    user:
+      enabled:
+        - oo7-daemon.service
+      disabled:
+        - flatpak-user-update.timer
 
   - type: signing # this sets up the proper policy & signing files for signed images to work fully
