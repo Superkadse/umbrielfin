@@ -38,7 +38,7 @@ modules:
         # Umbriel (Window Manager), Noctalia (Shell), and greeter
         - luciole-nightly
         - luciole-nightly-fish-completion
-        - noctalia
+        - noctalia-nightly
         - noctalia-greeter
         - umbriel-nightly
         - xdg-desktop-portal-umbriel-nightly
