@@ -82,11 +82,7 @@ modules:
         - google-noto-mono-fonts
         - google-noto-sans-fonts
         - nautilus
-
-        # Desktop
-        - repo: brave-browser
-          packages:
-            - brave-origin # the only browser
+        - brave-origin # the only browser
 
   - type: brew
     nofile-limits: true
