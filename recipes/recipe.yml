@@ -62,20 +62,14 @@ modules:
         - podman-tui
 
         # Utilities
-        - gcc-c++
         - micro
-        - powertop
         - rclone
-        - restic
-        - starship
         - tailscale
-        - vulkan-tools
         - uupd
         - ydotool
 
         # Terminal
         - fastfetch
-        - foot
         - alacritty
 
         # Desktop essentials
