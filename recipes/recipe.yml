@@ -84,7 +84,6 @@ modules:
         - bibata-cursor-theme
         - google-noto-mono-fonts
         - google-noto-sans-fonts
-        - nautilus
         - brave-origin # the only browser
 
   - type: brew
