@@ -75,11 +75,8 @@ modules:
 
         # Terminal
         - fastfetch
-        - ghostty
-        - ghostty-fish-completion
-        - ghostty-nautilus
-        - ghostty-shell-integration
-        - ghostty-terminfo
+        - foot
+        - alacritty
 
         # Desktop essentials
         - adw-gtk3-theme
