@@ -79,6 +79,7 @@ modules:
         - google-noto-mono-fonts
         - google-noto-sans-fonts
         - brave-origin # the only browser
+        - kde-connect
 
   - type: brew
     nofile-limits: true
