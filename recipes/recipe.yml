@@ -99,5 +99,5 @@ modules:
     user:
       enabled:
         - oo7-daemon.service
-      disabled:
+      disabled: []
   - type: signing # this sets up the proper policy & signing files for signed images to work fully
