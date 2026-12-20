@@ -23,13 +23,9 @@ modules:
 
   - type: dnf
     repos:
-      copr:
-        - atim/starship
       files:
-        - https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
         - https://github.com/terrapkg/subatomic-repos/raw/main/terra.repo
       keys:
-        - https://brave-browser-rpm-release.s3.brave.com/brave-core.asc
         - https://repos.fyralabs.com/terra45/key.asc
     remove:
       packages:
@@ -66,7 +62,6 @@ modules:
         - rclone
         - tailscale
         - uupd
-        - ydotool
 
         # Terminal
         - fastfetch
@@ -78,8 +73,6 @@ modules:
         - bibata-cursor-theme
         - google-noto-mono-fonts
         - google-noto-sans-fonts
-        - brave-origin # the only browser
-        - kde-connect
 
   - type: brew
     nofile-limits: true
