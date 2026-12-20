@@ -59,8 +59,6 @@ modules:
 
         # Utilities
         - micro
-        - rclone
-        - tailscale
         - uupd
 
         # Terminal
