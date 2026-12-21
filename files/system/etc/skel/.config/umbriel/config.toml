@@ -1,0 +1,381 @@
+# ==============================================================================
+# Umbriel Hauptkonfiguration (Laptop + Noctalia Shell)
+#
+# Änderungen werden beim Speichern meist sofort übernommen.
+# Konfiguration prüfen: `umbriel config validate`
+#
+# Dokumentation:  https://docs.noctalia.dev/umbriel/
+# Noctalia-Setup: https://docs.noctalia.dev/noctalia/compositor-settings/umbriel
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Includes (automatisch verwaltete Dateien von Noctalia & Plugins)
+# Reihenfolge: [include] -> [include.optional] -> diese Hauptdatei
+# Hinweis: Werte in dieser Datei überschreiben Includes. Daher werden [output.*]
+# (via outputs.toml) und [input.cursor] (via cursor.toml) hier nicht definiert.
+# https://docs.noctalia.dev/umbriel/configuration/#include
+# ------------------------------------------------------------------------------
+[include.optional]
+files = [
+    "outputs.toml",
+    "noctalia-shaders.toml",
+    "cursor.toml",
+    "noctalia.toml",
+]
+
+# ------------------------------------------------------------------------------
+# Allgemein & Autostart
+# https://docs.noctalia.dev/umbriel/configuration/#general
+# ------------------------------------------------------------------------------
+[general]
+autostart = ["noctalia"]
+xwayland = true
+xwayland_native_resolution = true
+
+# ------------------------------------------------------------------------------
+# Laptop-Deckel (Lid Events / Clamshell-Modus)
+# Schaltet das interne Panel (eDP-1) beim Zuklappen ab und beim Öffnen wieder ein.
+# https://docs.noctalia.dev/umbriel/configuration/#events
+# ------------------------------------------------------------------------------
+[events]
+lid_close = "umbriel msg output-disable eDP-1"
+lid_open = "umbriel msg output-enable eDP-1"
+
+# ==============================================================================
+# Eingabegeräte (Tastatur, Touchpad, Maus, Fokus)
+# Hinweis: [input.cursor] wird über cursor.toml (Noctalia Cursor-Plugin) verwaltet.
+# Referenz: https://docs.noctalia.dev/umbriel/input/
+# ==============================================================================
+[input.keyboard]
+layout = "de"
+# Für mehrere Layouts z. B. "de,us" setzen:
+# layout = "de,us"
+# variant = ""
+# options = ""
+track_layout = "global"
+repeat_delay = 300
+repeat_rate = 35
+numlock_toggle = false # Laptop ohne Nummernblock
+
+[input.touchpad]
+enabled = true
+tap = true
+sensitivity = 0.3
+tap_and_drag = true
+natural_scroll = true
+disable_while_typing = true
+click_method = "clickfinger" # 1 Finger = Links, 2 = Rechts, 3 = Mittel (oder "button_areas")
+scroll_method = "two_finger"
+scroll_factor = 1
+accel_profile = "adaptive"
+# disable_on_external_mouse = true
+
+# Touchpad-Gesten: "workspaces", "overview", "overview_spread" oder "none"
+[input.touchpad.gestures.three_finger]
+up = "workspaces"
+down = "workspaces"
+left = "workspaces"
+right = "workspaces"
+
+[input.touchpad.gestures.four_finger]
+up = "overview"
+down = "overview_spread"
+left = "none"
+right = "none"
+
+[input.mouse]
+natural_scroll = false
+accel_profile = "adaptive"
+sensitivity = 0.0
+
+# Optional: ThinkPad TrackPoint gezielt feinjustieren
+# [[input.device]]
+# name = "TPPS/2 JYT_Synaptics TrackPoint"
+# accel_profile = "adaptive"
+# sensitivity = 0.0
+# scroll_button = "MouseMiddle"
+
+[input.focus]
+follows_mouse = "off" # "off", "sloppy" oder "always"
+# hover_raises = false
+# refocus_raises = false
+
+# ==============================================================================
+# Erscheinungsbild, Blur, Übersicht & Hot Corners (abgestimmt auf Noctalia)
+# Farben werden automatisch über noctalia.toml geladen.
+# Hinweis: [animation.layers] bewusst deaktiviert lassen (Standard), da
+# Noctalia seine eigenen Oberflächen nativ animiert.
+# Referenz: https://docs.noctalia.dev/umbriel/appearance/
+# ==============================================================================
+[appearance]
+prefer_no_csd = true
+border_width = 2
+corner_radius = 10
+opaque_fullscreen = true # Spart GPU-Leistung / Akku im Vollbild
+
+[appearance.blur]
+enabled = true
+optimized = true # Nutzt gecachten Wallpaper-Blur (akkuschonender auf Laptops)
+passes = 2
+radius = 3
+noise = 0.02
+brightness = 0.9
+contrast = 0.9
+saturation = 1.1
+
+[appearance.shadow]
+enabled = true
+
+# Optionale Tab-Leiste (für Mod+W / Tab-Gruppen)
+[appearance.tab_bar]
+style = "titles"
+height = 24
+visible = true
+hide_when_single = false
+overflow = "scroll"
+
+# Übersicht (Workspace Overview & Window Spread)
+# https://docs.noctalia.dev/umbriel/workspaces-overview/
+[overview]
+titles = true
+close_buttons = true
+zoom = 0.5
+
+[overview.spread]
+all_workspaces = true
+all_outputs = true
+
+# Hot Corner oben links öffnet die Workspace-Übersicht
+[hot_corners.top_left]
+enabled = true
+delay_ms = 50
+action = "overview-open"
+
+# ==============================================================================
+# Window-Layout (optimiert für 14"-Laptop-Display)
+# Referenz: https://docs.noctalia.dev/umbriel/layout/
+# ==============================================================================
+[layout]
+mode = "scrolling" # "scrolling", "dwindle", "master" oder "stacking"
+gap = 6
+# Breiten-Presets beim Durchschalten mit Mod+R (inkl. 100% Vollbreite auf kleinem Bildschirm)
+extent_presets = [0.5, 1.0]
+
+[layout.scrolling]
+# Startbreite neuer Fenster (0.5 = halbe Breite; auf kleinem Display auch 0.667 oder 1.0 sinnvoll)
+default_extent_fraction = 0.5
+center_focused = "never"
+center_on_overview_select = true
+
+[layout.tabs]
+default_display = "normal"
+new_tab_position = "after_active"
+middle_click_closes = true
+scroll_switches_tabs = true
+
+[layout.stacking]
+drop_zones = true
+
+# ==============================================================================
+# Tastenkürzel (Laptop + Noctalia Shell + deutsches Tastaturlayout)
+# Wichtig: Das Definieren von [keybinds] ersetzt die eingebauten Standard-Binds
+# vollständig. Alle gewünschten Kürzel stehen daher hier.
+# Syntax:   https://docs.noctalia.dev/umbriel/keybinds/
+# Aktionen: https://docs.noctalia.dev/umbriel/actions/
+# ==============================================================================
+[keybinds]
+
+# --- Anwendungen & Hilfe ---
+"Mod+Return" = { action = "spawn alacritty", repeat = false }
+"Mod+B" = { action = "spawn flatpak run app.zen_browser.zen", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+F1" = { action = "cheatsheet-toggle", repeat = false }
+"Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+
+# --- Noctalia Shell: Panels, Session, Laptop-Power & Werkzeuge ---
+"Mod" = "spawn noctalia msg panel-toggle launcher"
+"Mod+D" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+N" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
+"Mod+Shift+N" = { action = "spawn noctalia msg notification-dnd-toggle", repeat = false }
+"Mod+S" = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"Mod+Escape" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+"Mod+Shift+Q" = "session-quit"
+"Mod+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
+"Ctrl+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
+"Mod+Alt+P" = { action = "spawn noctalia msg power-cycle", repeat = false }
+"Mod+Alt+N" = { action = "spawn noctalia msg nightlight-toggle", repeat = false }
+"Mod+Alt+C" = { action = "spawn noctalia msg caffeine-toggle", repeat = false }
+"Mod+Shift+C" = { action = "spawn noctalia msg color-pick", repeat = false }
+
+# --- Screenshots (Noctalia nativ) ---
+"Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Mod+Shift+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Shift+Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Ctrl+Print" = { action = "spawn noctalia msg screenshot-window", repeat = false }
+"Mod+Print" = { action = "spawn noctalia msg screenshot-annotate", repeat = false }
+
+# --- Laptop-Funktionstasten (über Noctalia geroutet für OSDs; auch gesperrt aktiv) ---
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioPause" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+"XF86KbdBrightnessUp" = { action = "spawn noctalia msg keyboard-backlight-up", allow_when_locked = true }
+"XF86KbdBrightnessDown" = { action = "spawn noctalia msg keyboard-backlight-down", allow_when_locked = true }
+"XF86WLAN" = { action = "spawn noctalia msg wifi-toggle", repeat = false }
+
+# --- Fokus & Fensterbewegung ---
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+"Mod+H" = "window-focus-left"
+"Mod+J" = "window-focus-down"
+"Mod+K" = "window-focus-up"
+"Mod+L" = "window-focus-right"
+
+"Mod+Shift+Left" = "column-move-left"
+"Mod+Shift+Down" = "window-move-down"
+"Mod+Shift+Up" = "window-move-up"
+"Mod+Shift+Right" = "column-move-right"
+"Mod+Shift+H" = "column-move-left"
+"Mod+Shift+J" = "window-move-down"
+"Mod+Shift+K" = "window-move-up"
+"Mod+Shift+L" = "column-move-right"
+
+"Mod+C" = "column-center"
+
+# Externe Monitore (im Docked-Betrieb)
+"Mod+Ctrl+Left" = "output-focus-left"
+"Mod+Ctrl+Right" = "output-focus-right"
+"Mod+Ctrl+Shift+Left" = "column-move-to-output-left"
+"Mod+Ctrl+Shift+Right" = "column-move-to-output-right"
+"Mod+Ctrl+Page_Down" = "workspace-move-to-output-next"
+"Mod+Ctrl+Page_Up" = "workspace-move-to-output-previous"
+
+# --- Fensterstatus, Größe, Spalten & Tabs ---
+"Mod+T" = { action = "window-toggle-floating", repeat = false }
+"Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
+"Mod+P" = { action = "window-toggle-pinned", repeat = false }
+"Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Ctrl+F" = { action = "window-toggle-maximize", repeat = false }
+
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Shift+R" = "window-cycle-primary-extent-back"
+# Auf deutscher Tastatur liegen Plus und Minus direkt als eigene Tasten vor:
+"Mod+Minus" = "window-modify-primary-extent -0.05"
+"Mod+Plus" = "window-modify-primary-extent +0.05"
+"Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.05"
+"Mod+Ctrl+Plus" = "window-modify-secondary-extent +0.05"
+
+"Mod+Comma" = "window-consume-left"
+"Mod+Period" = "window-consume-right"
+"Mod+Ctrl+Comma" = "window-consume-from-left"
+"Mod+Ctrl+Period" = "window-consume-from-right"
+
+"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+Alt+Right" = "column-focus-tab-next"
+"Mod+Alt+Left" = "column-focus-tab-previous"
+
+"Mod+WheelUp" = "window-focus-left"
+"Mod+WheelDown" = "window-focus-right"
+
+"Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
+
+# Tastaturlayout wechseln (falls mehrere Layouts eingetragen sind):
+# "Mod+Alt+Space" = "keyboard-layout-next"
+
+# --- Workspaces ---
+"Mod+Page_Down" = "workspace-next"
+"Mod+Page_Up" = "workspace-previous"
+"Mod+Shift+Page_Down" = "window-move-to-workspace-next"
+"Mod+Shift+Page_Up" = "window-move-to-workspace-previous"
+
+"Mod+1" = "workspace-switch 1"
+"Mod+2" = "workspace-switch 2"
+"Mod+3" = "workspace-switch 3"
+"Mod+4" = "workspace-switch 4"
+"Mod+5" = "workspace-switch 5"
+"Mod+6" = "workspace-switch 6"
+"Mod+7" = "workspace-switch 7"
+"Mod+8" = "workspace-switch 8"
+"Mod+9" = "workspace-switch 9"
+
+"Mod+Shift+1" = "window-move-to-workspace 1"
+"Mod+Shift+2" = "window-move-to-workspace 2"
+"Mod+Shift+3" = "window-move-to-workspace 3"
+"Mod+Shift+4" = "window-move-to-workspace 4"
+"Mod+Shift+5" = "window-move-to-workspace 5"
+"Mod+Shift+6" = "window-move-to-workspace 6"
+"Mod+Shift+7" = "window-move-to-workspace 7"
+"Mod+Shift+8" = "window-move-to-workspace 8"
+"Mod+Shift+9" = "window-move-to-workspace 9"
+
+# --- Scratchpad ---
+"Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
+"Mod+Space" = "scratchpad-toggle"
+"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
+"Mod+Tab" = "scratchpad-focus-next"
+
+# ==============================================================================
+# Fenster- und Layer-Regeln (Noctalia Shell & Laptop-Defaults)
+# Regeln werden von oben nach unten kombiniert; spätere Regeln überschreiben frühere.
+# Window Rules: https://docs.noctalia.dev/umbriel/window-rules/
+# Layer Rules:  https://docs.noctalia.dev/umbriel/layer-rules/
+# ==============================================================================
+
+# --- Window Rules ---
+
+# Globales Blur über dem gecachten Wallpaper-Blur (spart GPU-Leistung auf Laptops)
+[[window_rule]]
+blur = true
+blur_optimized = true
+
+# Noctalia-Einstellungsfenster (Größe passend für 1920x1080 Laptop-Screen)
+[[window_rule]]
+match.app_id = "^dev\\.noctalia\\.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 980, height = 780 }
+
+# Noctalia / Umbriel Bildschirmfreigabe-Auswahl
+[[window_rule]]
+match.app_id = "^dev\\.noctalia\\.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+# Picture-in-Picture / Bild-im-Bild (inkl. deutschem Firefox-Titel)
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture|Bild-im-Bild)$"
+default_floating = true
+default_pinned = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+# Desktop-Notification-Toasts (z. B. Steam)
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+# --- Layer Rules (Noctalia Shell) ---
+
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+
+# Overlays über Fenstern (Panels, Dock, Notifications, OSD) erhalten Live-Blur;
+# Bar und Desktop-Widgets nutzen weiterhin den gecachten Wallpaper-Blur.
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false
