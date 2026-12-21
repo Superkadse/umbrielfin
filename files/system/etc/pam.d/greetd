@@ -14,3 +14,4 @@ session    required    pam_namespace.so
 session    include     system-auth
 -session   optional    pam_oo7.so auto_start
 session    include     postlogin
+session    required     pam_systemd.so
