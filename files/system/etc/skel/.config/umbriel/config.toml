@@ -185,35 +185,148 @@ drop_zones = true
 # ==============================================================================
 [keybinds]
 
-# --- Anwendungen & Hilfe ---
+# --- Omarchy Essentials (Kernaktionen) ---
+"Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+Alt+Space" = { action = "overview-toggle", repeat = false }
+"Mod+Shift+Alt+Space" = { action = "overview-toggle spread", repeat = false }
+"Mod+K" = { action = "cheatsheet-toggle", repeat = false }
 "Mod+Return" = { action = "spawn alacritty", repeat = false }
-"Mod+B" = { action = "spawn flatpak run app.zen_browser.zen", repeat = false }
-"Mod+E" = { action = "spawn luciole", repeat = false }
-"Mod+Q" = { action = "window-close", repeat = false }
-"Mod+F1" = { action = "cheatsheet-toggle", repeat = false }
+"Mod+Escape" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 
-# --- Noctalia Shell: Panels, Session, Laptop-Power & Werkzeuge ---
-"Mod" = "spawn noctalia msg panel-toggle launcher"
-"Mod+D" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
-"Mod+N" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
-"Mod+Shift+N" = { action = "spawn noctalia msg notification-dnd-toggle", repeat = false }
-"Mod+S" = { action = "spawn noctalia msg settings-toggle", repeat = false }
-"Mod+Escape" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
-"Mod+Shift+Q" = "session-quit"
-"Mod+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
-"Ctrl+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
-"Mod+Alt+P" = { action = "spawn noctalia msg power-cycle", repeat = false }
-"Mod+Alt+N" = { action = "spawn noctalia msg nightlight-toggle", repeat = false }
-"Mod+Alt+C" = { action = "spawn noctalia msg caffeine-toggle", repeat = false }
-"Mod+Shift+C" = { action = "spawn noctalia msg color-pick", repeat = false }
+# --- Anwendungen (Mod + Shift + Taste) ---
+"Mod+Shift+Return" = { action = "spawn flatpak run app.zen_browser.zen", repeat = false }
+"Mod+Shift+B" = { action = "spawn flatpak run app.zen_browser.zen", repeat = false }
+"Mod+Shift+Alt+B" = { action = "spawn flatpak run app.zen_browser.zen --private-window", repeat = false }
+"Mod+Shift+E" = { action = "spawn luciole", repeat = false }
+"Mod+Shift+T" = { action = "spawn flatpak run io.missioncenter.MissionCenter", repeat = false }
+"Mod+Shift+M" = { action = "spawn flatpak run com.metrolist.desktop", repeat = false }
+"Mod+Shift+O" = { action = "spawn flatpak run md.obsidian.Obsidian", repeat = false }
+"Mod+Shift+Space" = { action = "spawn noctalia msg bar-toggle", repeat = false }
 
-# --- Screenshots (Noctalia nativ) ---
+# --- Fenster-Status & Aktionen (Mod + Taste) ---
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+Shift+Q" = { action = "window-kill", repeat = false }
+"Mod+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Alt+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Ctrl+F" = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+T" = { action = "window-toggle-floating", repeat = false }
+"Mod+Alt+T" = { action = "window-focus-switch-floating", repeat = false }
+"Mod+O" = { action = "window-toggle-pinned", repeat = false }
+"Mod+C" = "column-center"
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Shift+R" = "window-cycle-primary-extent-back"
+
+# --- Layout-Wechsel (Scrolling / Dwindle / Master / Stacking) ---
+"Mod+L" = { action = "workspace-set-layout toggle scrolling dwindle", repeat = false }
+"Mod+Shift+L" = { action = "workspace-set-layout toggle scrolling dwindle master stacking", repeat = false }
+"Mod+J" = { action = "layout-toggle-split", repeat = false }
+
+# --- Fokus & Fensterbewegung (Pfeiltasten wie in Omarchy) ---
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+
+"Mod+Shift+Left" = "column-move-left"
+"Mod+Shift+Down" = "window-move-down"
+"Mod+Shift+Up" = "window-move-up"
+"Mod+Shift+Right" = "column-move-right"
+
+"Mod+WheelUp" = "window-focus-left"
+"Mod+WheelDown" = "window-focus-right"
+
+# --- Fenstergröße (deutsche Tastatur: Minus & Plus statt US Minus & Equal) ---
+"Mod+Minus" = "window-modify-primary-extent -0.05"
+"Mod+Plus" = "window-modify-primary-extent +0.05"
+"Mod+Shift+Minus" = "window-modify-secondary-extent -0.05"
+"Mod+Shift+Plus" = "window-modify-secondary-extent +0.05"
+"Mod+Ctrl+Minus" = "window-modify-primary-extent -0.15"
+"Mod+Ctrl+Plus" = "window-modify-primary-extent +0.15"
+
+# --- Gruppierung & Tabs (Omarchy Mod+G Ebene) ---
+"Mod+G" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+Alt+Left" = "window-consume-or-expel-left"
+"Mod+Alt+Right" = "window-consume-or-expel-right"
+"Mod+Alt+Tab" = "column-focus-tab-next"
+"Mod+Alt+Shift+Tab" = "column-focus-tab-previous"
+"Mod+Alt+1" = "column-focus-tab 1"
+"Mod+Alt+2" = "column-focus-tab 2"
+"Mod+Alt+3" = "column-focus-tab 3"
+"Mod+Alt+4" = "column-focus-tab 4"
+"Mod+Alt+5" = "column-focus-tab 5"
+
+# --- Scratchpad (Omarchy Mod+S / Mod+Alt+S) ---
+"Mod+S" = "scratchpad-toggle"
+"Mod+Alt+S" = { action = "window-move-to-scratchpad", repeat = false }
+"Mod+Ctrl+Alt+S" = { action = "window-restore-from-scratchpad", repeat = false }
+
+# --- Workspaces ---
+"Mod+Tab" = "workspace-next"
+"Mod+Shift+Tab" = "workspace-previous"
+"Mod+Ctrl+Tab" = "workspace-focus-last"
+"Mod+Page_Down" = "workspace-next"
+"Mod+Page_Up" = "workspace-previous"
+"Mod+Shift+Page_Down" = "window-move-to-workspace-next"
+"Mod+Shift+Page_Up" = "window-move-to-workspace-previous"
+
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Shift+6" = "window-move-to-workspace --index 6"
+"Mod+Shift+7" = "window-move-to-workspace --index 7"
+"Mod+Shift+8" = "window-move-to-workspace --index 8"
+"Mod+Shift+9" = "window-move-to-workspace --index 9"
+
+# --- Externe Monitore (im Docked-Betrieb) ---
+"Mod+Ctrl+Left" = "output-focus-left"
+"Mod+Ctrl+Right" = "output-focus-right"
+"Mod+Ctrl+Shift+Left" = "column-move-to-output-left"
+"Mod+Ctrl+Shift+Right" = "column-move-to-output-right"
+"Mod+Ctrl+Page_Down" = "workspace-move-to-output-next"
+"Mod+Ctrl+Page_Up" = "workspace-move-to-output-previous"
+
+# --- System-Panels, Noctalia-Toggles & Ästhetik (Mod + Ctrl + Taste) ---
+"Mod+Ctrl+L" = { action = "spawn noctalia msg session lock", repeat = false }
+"Mod+Ctrl+A" = { action = "spawn noctalia msg panel-toggle control-center audio", repeat = false }
+"Mod+Ctrl+B" = { action = "spawn noctalia msg panel-toggle control-center bluetooth", repeat = false }
+"Mod+Ctrl+N" = { action = "spawn noctalia msg nightlight-toggle", repeat = false }
+"Mod+Ctrl+Alt+N" = { action = "spawn noctalia msg panel-toggle control-center network", repeat = false }
+"Mod+Ctrl+D" = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"Mod+Ctrl+P" = { action = "spawn noctalia msg power-cycle", repeat = false }
+"Mod+Ctrl+I" = { action = "spawn noctalia msg caffeine-toggle", repeat = false }
+"Mod+Ctrl+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Mod+Ctrl+W" = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }
+"Mod+Ctrl+Space" = { action = "spawn noctalia msg wallpaper-next", repeat = false }
+"Mod+Ctrl+T" = { action = "spawn noctalia msg theme-mode-toggle", repeat = false }
+"Mod+Ctrl+X" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
+"Mod+Ctrl+C" = { action = "spawn noctalia msg screenshot-annotate", repeat = false }
+"Mod+Ctrl+Alt+C" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+
+# --- Benachrichtigungen (Omarchy Mod + Komma Ebene) ---
+"Mod+Comma" = { action = "spawn noctalia msg notification-invoke-latest", repeat = false }
+"Mod+Shift+Comma" = { action = "spawn noctalia msg notification-clear-active", repeat = false }
+"Mod+Alt+Comma" = { action = "spawn noctalia msg notification-dnd-toggle", repeat = false }
+"Mod+Ctrl+Comma" = { action = "spawn noctalia msg panel-toggle control-center notifications", repeat = false }
+
+# --- Screenshots & Farbwähler (Print-Taste wie in Omarchy) ---
 "Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
-"Mod+Shift+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
 "Shift+Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
 "Ctrl+Print" = { action = "spawn noctalia msg screenshot-window", repeat = false }
-"Mod+Print" = { action = "spawn noctalia msg screenshot-annotate", repeat = false }
+"Mod+Print" = { action = "spawn noctalia msg color-pick", repeat = false }
+"Alt+Print" = { action = "spawn noctalia msg screenshot-annotate", repeat = false }
 
 # --- Laptop-Funktionstasten (über Noctalia geroutet für OSDs; auch gesperrt aktiv) ---
 "XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
@@ -230,100 +343,8 @@ drop_zones = true
 "XF86KbdBrightnessDown" = { action = "spawn noctalia msg keyboard-backlight-down", allow_when_locked = true }
 "XF86WLAN" = { action = "spawn noctalia msg wifi-toggle", repeat = false }
 
-# --- Fokus & Fensterbewegung ---
-"Mod+Left" = "window-focus-left"
-"Mod+Down" = "window-focus-down"
-"Mod+Up" = "window-focus-up"
-"Mod+Right" = "window-focus-right"
-"Mod+H" = "window-focus-left"
-"Mod+J" = "window-focus-down"
-"Mod+K" = "window-focus-up"
-"Mod+L" = "window-focus-right"
-
-"Mod+Shift+Left" = "column-move-left"
-"Mod+Shift+Down" = "window-move-down"
-"Mod+Shift+Up" = "window-move-up"
-"Mod+Shift+Right" = "column-move-right"
-"Mod+Shift+H" = "column-move-left"
-"Mod+Shift+J" = "window-move-down"
-"Mod+Shift+K" = "window-move-up"
-"Mod+Shift+L" = "column-move-right"
-
-"Mod+C" = "column-center"
-
-# Externe Monitore (im Docked-Betrieb)
-"Mod+Ctrl+Left" = "output-focus-left"
-"Mod+Ctrl+Right" = "output-focus-right"
-"Mod+Ctrl+Shift+Left" = "column-move-to-output-left"
-"Mod+Ctrl+Shift+Right" = "column-move-to-output-right"
-"Mod+Ctrl+Page_Down" = "workspace-move-to-output-next"
-"Mod+Ctrl+Page_Up" = "workspace-move-to-output-previous"
-
-# --- Fensterstatus, Größe, Spalten & Tabs ---
-"Mod+T" = { action = "window-toggle-floating", repeat = false }
-"Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
-"Mod+P" = { action = "window-toggle-pinned", repeat = false }
-"Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
-"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
-"Mod+Ctrl+F" = { action = "window-toggle-maximize", repeat = false }
-
-"Mod+R" = "window-cycle-primary-extent"
-"Mod+Shift+R" = "window-cycle-primary-extent-back"
-# Auf deutscher Tastatur liegen Plus und Minus direkt als eigene Tasten vor:
-"Mod+Minus" = "window-modify-primary-extent -0.05"
-"Mod+Plus" = "window-modify-primary-extent +0.05"
-"Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.05"
-"Mod+Ctrl+Plus" = "window-modify-secondary-extent +0.05"
-
-"Mod+Comma" = "window-consume-left"
-"Mod+Period" = "window-consume-right"
-"Mod+Ctrl+Comma" = "window-consume-from-left"
-"Mod+Ctrl+Period" = "window-consume-from-right"
-
-"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
-"Mod+Alt+Right" = "column-focus-tab-next"
-"Mod+Alt+Left" = "column-focus-tab-previous"
-
-"Mod+WheelUp" = "window-focus-left"
-"Mod+WheelDown" = "window-focus-right"
-
-"Mod+O" = { action = "overview-toggle", repeat = false }
-"Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
-
 # Tastaturlayout wechseln (falls mehrere Layouts eingetragen sind):
-# "Mod+Alt+Space" = "keyboard-layout-next"
-
-# --- Workspaces ---
-"Mod+Page_Down" = "workspace-next"
-"Mod+Page_Up" = "workspace-previous"
-"Mod+Shift+Page_Down" = "window-move-to-workspace-next"
-"Mod+Shift+Page_Up" = "window-move-to-workspace-previous"
-
-"Mod+1" = "workspace-switch 1"
-"Mod+2" = "workspace-switch 2"
-"Mod+3" = "workspace-switch 3"
-"Mod+4" = "workspace-switch 4"
-"Mod+5" = "workspace-switch 5"
-"Mod+6" = "workspace-switch 6"
-"Mod+7" = "workspace-switch 7"
-"Mod+8" = "workspace-switch 8"
-"Mod+9" = "workspace-switch 9"
-
-"Mod+Shift+1" = "window-move-to-workspace 1"
-"Mod+Shift+2" = "window-move-to-workspace 2"
-"Mod+Shift+3" = "window-move-to-workspace 3"
-"Mod+Shift+4" = "window-move-to-workspace 4"
-"Mod+Shift+5" = "window-move-to-workspace 5"
-"Mod+Shift+6" = "window-move-to-workspace 6"
-"Mod+Shift+7" = "window-move-to-workspace 7"
-"Mod+Shift+8" = "window-move-to-workspace 8"
-"Mod+Shift+9" = "window-move-to-workspace 9"
-
-# --- Scratchpad ---
-"Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
-"Mod+Space" = "scratchpad-toggle"
-"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
-"Mod+Tab" = "scratchpad-focus-next"
+# "Mod+I" = "keyboard-layout-next"
 
 # ==============================================================================
 # Fenster- und Layer-Regeln (Noctalia Shell & Laptop-Defaults)
