@@ -186,7 +186,7 @@ drop_zones = true
 [keybinds]
 
 # --- Omarchy Essentials (Kernaktionen) ---
-"Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+Alt+Space" = { action = "overview-toggle", repeat = false }
 "Mod+Shift+Alt+Space" = { action = "overview-toggle spread", repeat = false }
 "Mod+K" = { action = "cheatsheet-toggle", repeat = false }
